@@ -13,6 +13,7 @@ pipeline {
             TFSTATE = '.terraform/terraform.tfstate'
             TFDIR = './.terraform'
             TFLOCK = '.terraform.lock.hcl'
+            AWS_REGION = "us-east-1"
     }
     stages {
         stage('AWS Get Credentials') {
