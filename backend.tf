@@ -6,3 +6,7 @@ terraform {
     key        = "s3/terraform.tfstate"
   }
 }
+
+provider "aws" {
+  region = "us-east-1"
+}
