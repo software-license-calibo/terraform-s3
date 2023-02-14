@@ -5,7 +5,7 @@ pipeline {
             string(defaultValue: 'test', description: 'Name of the Bucket', name: 'BUCKET_NAME')
             string(defaultValue: 'test', description: 'Name of the Bucket', name: 'ACCESS_KEY')
             string(defaultValue: '****', description: 'Name of the Bucket', name: 'SECRET_KEY')
-            string(defaultValue: 'test-tf-jenkins-bkt', description: 'Name of Backend Bucket', name: 'BACKEND_BUCKET')
+            string(defaultValue: 'terraform-global-state-techstack-acc', description: 'Name of Backend Bucket', name: 'BACKEND_BUCKET')
             string(defaultValue: 'true', description: 'To Destroy , change value to false', name: 'CREATE')
     }
     environment {
