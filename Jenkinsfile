@@ -1,4 +1,5 @@
 pipeline {
+    agent any
     parameters {
             string(defaultValue: '0.15.0', description: '', name: 'TF_VERSION')
             string(defaultValue: 'test', description: 'Name of the Bucket', name: 'BUCKET_NAME')
