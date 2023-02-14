@@ -44,6 +44,7 @@ pipeline {
                   set +x
 
                   sed -i "s/BACKEND_BUCKET/${BACKEND_BUCKET}/g" ./${BACKEND}
+                  sed -i "s/BUILD_NUM/${BUILD_NUMBER}/g" ./${BACKEND}
                   cat ${BACKEND}
                '''
             }

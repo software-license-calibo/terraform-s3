@@ -3,7 +3,7 @@ terraform {
     bucket     = "BACKEND_BUCKET"
     region     = "us-east-1"
     encrypt    = true
-    key        = "s3-new/terraform.tfstate"
+    key        = "BUILD_NUM/terraform.tfstate"
   }
 }
 
