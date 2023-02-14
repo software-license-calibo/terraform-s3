@@ -50,8 +50,8 @@ pipeline {
         stage('Terraform Validate') {
             steps {
                sh '''
-                   docker run  -v $PWD:/app -w /app/idp-alpha/eks-cluster/ -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}  hashicorp/terraform:${TF_VERSION} init
-                   docker run  -v $PWD:/app -w /app/idp-alpha/eks-cluster/ -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}  hashicorp/terraform:${TF_VERSION} validate
+                   docker run  -v $PWD:/app -w /app -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}  hashicorp/terraform:${TF_VERSION} init
+                   docker run  -v $PWD:/app -w /app -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}  hashicorp/terraform:${TF_VERSION} validate
                '''
             }
         }
@@ -61,8 +61,8 @@ pipeline {
             }
             steps {
                sh '''
-                   docker run  -v $PWD:/app -w /app/idp-alpha/eks-cluster/ -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}   hashicorp/terraform:${TF_VERSION} plan -var "s3_bucket_name=${BUCKET_NAME}"  -out "output"
-                   docker run  -v $PWD:/app -w /app/idp-alpha/eks-cluster/ -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}   hashicorp/terraform:${TF_VERSION} apply "output"
+                   docker run  -v $PWD:/app -w /app -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}   hashicorp/terraform:${TF_VERSION} plan -var "s3_bucket_name=${BUCKET_NAME}"  -out "output"
+                   docker run  -v $PWD:/app -w /app -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}   hashicorp/terraform:${TF_VERSION} apply "output"
                '''
             }
         }
@@ -73,7 +73,7 @@ pipeline {
             steps {
                sh '''
                    FILE=./tenants/${TENANT_NAME}.tfvars
-                   docker run  -v $PWD:/app -w /app/idp-alpha/eks-cluster/ -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}   hashicorp/terraform:${TF_VERSION} apply -destroy -auto-approve -var "s3_bucket_name=${BUCKET_NAME}"
+                   docker run  -v $PWD:/app -w /app -e AWS_ACCESS_KEY_ID=$(cat access_key)  -e AWS_SECRET_ACCESS_KEY=$(cat secret_key) -e AWS_DEFAULT_REGION=${AWS_REGION}   hashicorp/terraform:${TF_VERSION} apply -destroy -auto-approve -var "s3_bucket_name=${BUCKET_NAME}"
                '''
             }
         }
