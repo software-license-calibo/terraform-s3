@@ -1,3 +1,3 @@
 variable "s3_bucket_name" {
-  default = ""
+  default = "dd33e4r58utygh"
 }
